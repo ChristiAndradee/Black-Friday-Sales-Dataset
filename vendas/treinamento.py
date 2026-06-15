@@ -14,9 +14,6 @@ METRICA_BUSCA = 'f1_macro'
 
 
 class Treinador:
-    """Treina um unico classificador (Random Forest) por alvo, via RandomizedSearchCV,
-    e avalia com acuracia global, acuracia por classe, sensibilidade, especificidade e
-    f1-score."""
 
     def __init__(self, cv=3, semente=42, verbose=0, n_jobs=-1):
         self.cv      = cv
@@ -43,7 +40,6 @@ class Treinador:
         return busca.best_estimator_
 
     def evaluate(self, modelo, X_test, y_test, nome_modelo='Random Forest', alvo='alvo'):
-        """Acuracia global e por classe (sensibilidade e especificidade via matriz de confusao)."""
         y_pred  = modelo.predict(X_test)
         rotulos = sorted(y_test.unique())
         mc      = confusion_matrix(y_test, y_pred, labels=rotulos)

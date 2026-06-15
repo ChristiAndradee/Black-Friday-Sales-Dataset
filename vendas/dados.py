@@ -7,14 +7,9 @@ from utils import save, PASTA_DATASETS, ALVOS, COLUNAS_CATEGORICAS
 
 ARQUIVO = 'retail_black_friday_sales_100k.csv'
 
-# Identificadores (sem poder preditivo / causariam vazamento) e a data crua
 COLUNAS_DESCARTAR = ['transaction_id', 'customer_id', 'product_id', 'purchase_date']
 
-
 class PreparadorDados:
-    """Le a base de vendas, deriva atributos de data, descarta identificadores,
-    codifica as variaveis categoricas (one-hot) e prepara treino/teste balanceado
-    para cada um dos tres alvos."""
 
     COLUNA_ALVO = 'quality'
 
@@ -35,8 +30,6 @@ class PreparadorDados:
         return df
 
     def build_features(self, df):
-        """Deriva atributos de data, descarta IDs e os alvos, e aplica one-hot
-        nas categoricas. Retorna a matriz de atributos X (igual para os 3 alvos)."""
         d = df.copy()
         d['purchase_date'] = pd.to_datetime(d['purchase_date'])
         d['weekday'] = d['purchase_date'].dt.weekday
@@ -49,7 +42,6 @@ class PreparadorDados:
         return X
 
     def split(self, X, y, nome_alvo='alvo'):
-        """Split estratificado + SMOTE (antes ou depois do split, conforme a flag)."""
         if self.smote_antes_split:
             menor = min(Counter(y).values())
             k = min(5, menor - 1)
